@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ultimate Valentine Dashboard ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  background: linear-gradient(135deg, #ff3b5c, #ff8fa3);
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Segoe UI", Arial, sans-serif;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  max-width: 520px;
+  width: 95%;
+  padding: 24px;
+  position: relative;
+}
+
+h1 { text-align: center; color: #ff2f5b; font-size: 24px; margin-bottom: 6px; }
+h2 { text-align: center; font-size: 16px; color: #555; margin-bottom: 16px; }
+.center { text-align: center; }
+
+.btn { border: none; border-radius: 30px; cursor: pointer; }
+#yesBtn { background: #ff2f5b; color: white; font-size: 20px; padding: 16px 40px; margin: 10px; box-shadow: 0 8px 20px rgba(255,47,91,0.5); transition: all 0.2s ease; }
+#noBtn { background: #f2f2f2; font-size: 13px; padding: 6px 14px; position: absolute; cursor: pointer; }
+.drama { text-align:center; color:#ff2f5b; font-size:13px; margin-top:10px; min-height:18px; }
+
+/* KPI grid */
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top:10px; }
+.kpi { background: #fff5f7; padding: 10px; border-radius: 14px; text-align: center; box-shadow: inset 0 0 0 1px #ffd1dc; }
+.kpi-title { font-size: 12px; color: #666; }
+.kpi-value { font-size: 16px; font-weight: bold; color: #ff2f5b; }
+
+/* Charts */
+.chart { margin-top: 14px; background: #fff5f7; border-radius: 14px; padding: 12px; box-shadow: inset 0 0 0 1px #ffd1dc; }
+.chart-title { font-size: 13px; margin-bottom: 8px; text-align: center; }
+
+/* Bar chart */
+.bars { display: flex; align-items: flex-end; height: 100px; gap: 8px; }
+.bar { flex: 1; background: linear-gradient(to top, #ff2f5b, #ff9db0); border-radius: 8px 8px 0 0; position: relative; }
+.bar span { position: absolute; bottom: -18px; width: 100%; text-align: center; font-size: 10px; }
+
+/* Line chart */
+.line { position: relative; height: 80px; margin-top: 10px; }
+.line svg { position: absolute; top: 0; left: 0; }
+
+/* Progress bar */
+.progress { background: #ffe1e8; border-radius: 10px; height: 14px; width: 100%; margin-top: 6px; }
+.progress-inner { background: #ff2f5b; height: 100%; border-radius: 10px; width: 0%; }
+
+/* Donut chart */
+.donut { width:60px; height:60px; border-radius:50%; background: conic-gradient(#ff2f5b 0% 99.9%, #ffe1e8 0% 100%); margin: 0 auto 5px auto; }
+
+/* Gauge */
+.gauge { width:60px; height:30px; border-top-left-radius:30px; border-top-right-radius:30px; background: #ffe1e8; position: relative; margin:0 auto; }
+.gauge-fill { height:100%; background:#ff2f5b; width:95%; border-top-left-radius:30px; border-top-right-radius:30px; }
+
+/* Loader */
+.loader { border: 4px solid #ffe1e8; border-top: 4px solid #ff2f5b; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 20px auto; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* Confetti */
+.confetti { position:absolute; width:10px; height:10px; background:#ff2f5b; top:0; animation: fall 3s linear infinite; }
+@keyframes fall { 0% { transform:translateY(0px) rotate(0deg);} 100% { transform:translateY(500px) rotate(360deg);} }
+</style>
+</head>
+<body>
+<div class="card" id="mainCard">
+  <h1>❤️ Siddharth Tomar ❤️</h1>
+  <h2>Will you be my Valentine?</h2>
+  <div class="center">
+    <button class="btn" id="yesBtn" onclick="startDashboard()">YES 💕</button>
+    <button class="btn" id="noBtn" onclick="drama()">no</button>
+  </div>
+  <div class="drama" id="dramaText"></div>
+</div>
+
+<script>
+let yesBtnSize = 20; // initial font-size
+let yesBtnPadding = 16; // initial padding
+
+const dramaLines = [
+  "Oh… okay. I see how it is 🙂",
+  "Wow. Didn’t expect that from YOU.",
+  "Noted. Emotion logged 💔",
+  "My heart just ran a failed query 💔",
+  "Interesting choice. Very interesting.",
+  "So you’re just gonna click no like that?",
+  "Okay fine. I’ll remember this 😌"
+];
+
+function drama() {
+  document.getElementById("dramaText").innerText = dramaLines[Math.floor(Math.random()*dramaLines.length)];
+
+  const noBtn = document.getElementById("noBtn");
+  noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+  noBtn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+
+  // Grow YES button
+  yesBtnSize += 2;
+  yesBtnPadding += 2;
+  const yesBtn = document.getElementById("yesBtn");
+  yesBtn.style.fontSize = yesBtnSize + "px";
+  yesBtn.style.padding = yesBtnPadding + "px " + (yesBtnPadding*2) + "px";
+}
+
+function startDashboard() {
+  spawnConfetti();
+  document.getElementById("mainCard").innerHTML = `
+    <h1>Refreshing Extract…</h1>
+    <div class="loader"></div>
+    <p class="center">Rendering Valentine Dashboard 💖</p>
+  `;
+  setTimeout(showDashboard, 1500);
+}
+
+function spawnConfetti() {
+  for(let i=0;i<50;i++){
+    const c = document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*window.innerWidth+'px';
+    c.style.background = ['#ff2f5b','#ff8fa3','#ffe1e8'][Math.floor(Math.random()*3)];
+    document.body.appendChild(c);
+  }
+}
+
+function showDashboard() {
+  document.getElementById("mainCard").innerHTML = `
+    <h1>📊 Valentine Dashboard</h1>
+    <h2>Status: Published</h2>
+
+    <div class="grid">
+      <div class="kpi"><div class="kpi-title">Love Compatibility</div><div class="donut"></div><div class="kpi-value">99.9%</div></div>
+      <div class="kpi"><div class="kpi-title">Decision Confidence</div><div class="gauge"><div class="gauge-fill"></div></div></div>
+      <div class="kpi"><div class="kpi-title">Heart Response</div><div class="kpi-value">&lt; 1 sec ❤️</div></div>
+      <div class="kpi"><div class="kpi-title">Cuddle Forecast</div><div class="kpi-value">Unlimited 🤍</div></div>
+      <div class="kpi"><div class="kpi-title">Smile Index</div><div class="line"><svg width="100%" height="80"><polyline points="10,60 50,40 100,30 150,20 200,15" fill="none" stroke="#ff2f5b" stroke-width="3"/></svg></div></div>
+      <div class="kpi"><div class="kpi-title">Date Success Rate</div><div class="progress"><div class="progress-inner" style="width:100%"></div></div></div>
+      <div class="kpi"><div class="kpi-title">Message Response Rate</div><div class="kpi-value">&lt;1 min 💌</div></div>
+      <div class="kpi"><div class="kpi-title">Laughs Shared</div><div class="kpi-value">42 😄</div></div>
+      <div class="kpi"><div class="kpi-title">Support Level</div><div class="gauge"><div class="gauge-fill"></div></div></div>
+      <div class="kpi"><div class="kpi-title">Jealousy Level</div><div class="kpi-value">10% 😏</div></div>
+      <div class="kpi"><div class="kpi-title">Compliments Received</div><div class="kpi-value">28 🥰</div></div>
+      <div class="kpi"><div class="kpi-title">Adventures Taken</div><div class="kpi-value">5 🗺️</div></div>
+      <div class="kpi"><div class="kpi-title">Shared Secrets</div><div class="kpi-value">14 🤫</div></div>
+      <div class="kpi"><div class="kpi-title">Affection Score</div><div class="kpi-value">99% ❤️</div></div>
+    </div>
+
+    <div class="chart">
+      <div class="chart-title">Love Metrics</div>
+      <div class="bars">
+        <div class="bar" style="height:90%"><span>Trust</span></div>
+        <div class="bar" style="height:80%"><span>Care</span></div>
+        <div class="bar" style="height:95%"><span>Attraction</span></div>
+        <div class="bar" style="height:85%"><span>Fun</span></div>
+      </div>
+    </div>
+
+    <p class="center" style="margin-top:10px;font-size:12px;">
+      Single source of truth: <b>Us</b><br>
+      Workbook published to <b>My Heart Server</b> ❤️
+    </p>
+
+    <p class="center">— Shreya ❤️</p>
+  `;
+}
+</script>
+</body>
+</html>
